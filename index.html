@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon Remote Jobs</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #1a2e2a;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+
+  .card {
+    background: #f5f0eb;
+    border-radius: 20px;
+    padding: 32px 24px 28px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 12px 48px rgba(0,0,0,0.3);
+  }
+
+  /* LOGO BOX */
+  .logo-wrap {
+    background: white;
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: inline-block;
+    margin-bottom: 26px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  }
+
+  .logo-wrap img {
+    height: 70px;
+    display: block;
+  }
+
+  /* HEADLINE */
+  .card h1 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #1a1a1a;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+
+  .card .subtext {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  /* STEPS */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+    text-align: left;
+  }
+
+  .step-row {
+    background: white;
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+
+  .step-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #2d2018;
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .step-row span {
+    font-size: 15px;
+    color: #222;
+    font-weight: 600;
+  }
+
+  /* CTA BUTTON */
+  .cta-btn {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    background: #2d2018;
+    color: white;
+    font-size: 17px;
+    font-weight: 800;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+    margin-bottom: 14px;
+    letter-spacing: 0.2px;
+  }
+
+  .cta-btn:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+  }
+
+  .avail-note {
+    font-size: 12px;
+    color: #999;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- AMAZON LOGO -->
+  <div class="logo-wrap">
+    <img src="data:image/png;base64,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" alt="Amazon">
+  </div>
+
+  <!-- HEADLINE -->
+  <h1>Follow the steps below<br>to get your remote job</h1>
+  <p class="subtext">Complete each step to qualify. Verification is required before your position is confirmed.</p>
+
+  <!-- 4 STEPS -->
+  <div class="steps">
+    <div class="step-row">
+      <div class="step-num">1</div>
+      <span>Click the button below</span>
+    </div>
+    <div class="step-row">
+      <div class="step-num">2</div>
+      <span>Enter your email &amp; basic info</span>
+    </div>
+    <div class="step-row">
+      <div class="step-num">3</div>
+      <span>Select your preferred remote role</span>
+    </div>
+    <div class="step-row">
+      <div class="step-num">4</div>
+      <span>Get matched &amp; start earning</span>
+    </div>
+  </div>
+
+  <!-- GET STARTED BUTTON -->
+  <a href="https://trksy.org/aff_c?offer_id=971&aff_id=139300" class="cta-btn">Get Started →</a>
+
+  <p class="avail-note">Available in selected countries — US, UK, AU, CA</p>
+
+</div>
+
+</body>
+</html>
